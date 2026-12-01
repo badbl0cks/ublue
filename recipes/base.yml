@@ -50,10 +50,13 @@ modules:
   - type: script
     scripts:
       - firewalld-strict-forward-ports.sh
+      - usbguard-policy.sh
   - type: systemd
     system:
       enabled:
         - docker.service
+        - usbguard.service
+        - usbguard-generate-policy.service
         - sshd.service
         - firstboot-sshd.service
         - signed-autorebase.service

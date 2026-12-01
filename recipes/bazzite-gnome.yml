@@ -24,6 +24,15 @@ modules:
         - git-credential-libsecret
         - gtk-murrine-engine
         - gnome-boxes
+        - usbguard-notifier
+  - type: systemd
+    user:
+      enabled:
+        - usbguard-notifier.service
+      # GNOME's USB protection replaces USBGuard's rules with "allow all" while
+      # unlocked and never restores them on logout; USBGuard enforces on its own.
+      masked:
+        - org.gnome.SettingsDaemon.UsbProtection.service
   - type: gnome-extensions
     install:
       - 6 # Applications Menu

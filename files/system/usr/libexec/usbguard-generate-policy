@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Write an initial per-device USBGuard policy from the devices connected now.
+# Runs only while /etc/usbguard/rules.conf is empty (see the unit's condition).
+set -euo pipefail
+
+rules=/etc/usbguard/rules.conf
+umask 077
+usbguard generate-policy > "${rules}.new"
+chmod 600 "${rules}.new"
+mv -f "${rules}.new" "${rules}"
+echo "Generated $(grep -c '^allow' "${rules}") USBGuard rules."
