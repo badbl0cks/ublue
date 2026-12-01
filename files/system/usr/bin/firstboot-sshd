@@ -27,21 +27,11 @@ if [[ ! -f "${WD}/.firstboot" ]]; then
     ssh-keygen -t rsa -b 4096 -f /etc/ssh/ssh_host_rsa_key -N ""
     ssh-keygen -t ed25519 -f /etc/ssh/ssh_host_ed25519_key -N ""
 
-    # Enable only the ED25519 and RSA HostKey directives
-    sed -i 's/^#\?HostKey.*$//g' /etc/ssh/sshd_config
-    echo -e "\nHostKey /etc/ssh/ssh_host_ed25519_key\nHostKey /etc/ssh/ssh_host_rsa_key" >> /etc/ssh/sshd_config
+    # HostKey, Port and auth settings live in /etc/ssh/sshd_config.d/10-badblocks.conf
 
     # Remove small Diffie-Hellman moduli
     awk '$5 >= 3071' /etc/ssh/moduli > /etc/ssh/moduli.safe
     mv -f /etc/ssh/moduli.safe /etc/ssh/moduli
-
-    # CUSTOM - not part of sshaudit.com hardening guide
-    sed -i 's/#\?\(Port\s*\).*$/\1 24/' /etc/ssh/sshd_config || echo "Port 24" >> /etc/ssh/sshd_config
-    sed -i 's/#\?\(PermitRootLogin\s*\).*$/\1 no/' /etc/ssh/sshd_config || echo "PermitRootLogin no" >> /etc/ssh/sshd_config
-    sed -i 's/#\?\(PubkeyAuthentication\s*\).*$/\1 yes/' /etc/ssh/sshd_config || echo "PubkeyAuthentication yes" >> /etc/ssh/sshd_config
-    sed -i 's/#\?\(PermitEmptyPasswords\s*\).*$/\1 no/' /etc/ssh/sshd_config || echo "PermitEmptyPasswords no" >> /etc/ssh/sshd_config
-    sed -i 's/#\?\(PasswordAuthentication\s*\).*$/\1 no/' /etc/ssh/sshd_config || echo "PasswordAuthentication no" >> /etc/ssh/sshd_config
-    sed -i 's/#\?\(AllowTcpForwarding\s*\).*$/\1 yes/' /etc/ssh/sshd_config || echo "AllowTcpForwarding yes" >> /etc/ssh/sshd_config
 
     touch "${WD}/.firstboot"
     echo "First boot script completed."
