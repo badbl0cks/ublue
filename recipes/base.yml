@@ -53,5 +53,5 @@ modules:
         - docker.service
         - sshd.service
         - firstboot-sshd.service
-        #
+        - signed-autorebase.service
   - type: signing

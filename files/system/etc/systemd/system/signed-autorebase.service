@@ -8,7 +8,8 @@ Before=getty.target
 [Service]
 Type=oneshot
 StandardOutput=journal+console
-ExecStart=/usr/bin/rpm-ostree rebase --bypass-driver ostree-image-signed:docker://ghcr.io/badbl0cks/bazzite-gnome-badblocks:latest
+EnvironmentFile=/etc/default/signed-autorebase
+ExecStart=/usr/bin/rpm-ostree rebase --bypass-driver ostree-image-signed:docker://ghcr.io/badbl0cks/${IMAGE}:latest
 ExecStart=/usr/bin/touch /etc/ucore-autorebase/signed
 ExecStart=/usr/bin/systemctl disable signed-autorebase.service
 ExecStart=/usr/bin/systemctl reboot
