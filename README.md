@@ -37,8 +37,11 @@ installation to one of these custom builds, follow the steps below.
 > Be sure to replace &lt;IMAGE-NAME&gt; in the commands below with the actual image name you want to use.
 
 - First rebase to the unsigned image, in order to properly import this repository's signing keys and policies.
+  This first pull is not signature-checked by rpm-ostree, so verify the image yourself first (see
+  [Verification](#verification)) and rebase to the exact digest that was verified:
   ```
-  rpm-ostree rebase ostree-unverified-registry:ghcr.io/badbl0cks/<IMAGE_NAME>:latest
+  DIGEST=$(cosign verify --key cosign.pub ghcr.io/badbl0cks/<IMAGE_NAME>:latest | jq -r '.[0].critical.image."docker-manifest-digest"')
+  rpm-ostree rebase ostree-unverified-registry:ghcr.io/badbl0cks/<IMAGE_NAME>@${DIGEST}
   ```
 - Reboot into the new image:
   ```
@@ -55,5 +58,5 @@ installation to one of these custom builds, follow the steps below.
 These images are signed with [Sigstore](https://www.sigstore.dev/)'s [cosign](https://github.com/sigstore/cosign). You can verify the signature by downloading the `cosign.pub` file from this repo and running the following command:
 
 ```bash
-cosign verify --key cosign.pub ghcr.io/badbl0cks/ublue
+cosign verify --key cosign.pub ghcr.io/badbl0cks/<IMAGE_NAME>:latest
 ```
