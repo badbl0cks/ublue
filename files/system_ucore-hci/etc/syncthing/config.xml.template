@@ -154,7 +154,7 @@
             <copyRangeMethod>standard</copyRangeMethod>
             <caseSensitiveFS>true</caseSensitiveFS>
             <junctionsAsDirs>false</junctionsAsDirs>
-            <syncOwnership>true</syncOwnership>
+            <syncOwnership>false</syncOwnership>
             <sendOwnership>false</sendOwnership>
             <syncXattrs>true</syncXattrs>
             <sendXattrs>false</sendXattrs>
