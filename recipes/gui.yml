@@ -34,7 +34,6 @@ modules:
         - libvirt
         - virt-manager
         - code
-        - chromium
         - chromedriver
         - gstreamer1-plugins-ugly-free
         - gstreamer1-plugins-bad-free
@@ -76,6 +75,7 @@ modules:
         - org.mozilla.Thunderbird
         - io.gitlab.librewolf-community
         - io.github.ungoogled_software.ungoogled_chromium
+        - org.chromium.Chromium
       remove:
         - org.gnome.Boxes
         - org.videolan.VLC

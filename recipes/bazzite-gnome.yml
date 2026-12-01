@@ -24,7 +24,6 @@ modules:
         - git-credential-libsecret
         - gtk-murrine-engine
         - gnome-boxes
-        - fedora-chromium-config-gnome
   - type: gnome-extensions
     install:
       - 6 # Applications Menu
