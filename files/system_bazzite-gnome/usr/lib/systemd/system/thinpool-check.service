@@ -1,0 +1,6 @@
+[Unit]
+Description=Warn when an LVM thin pool is almost full
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/thinpool-check

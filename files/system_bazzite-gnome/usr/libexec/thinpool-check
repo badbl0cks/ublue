@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Warn when any LVM thin pool is almost full: log to the journal and show a
+# critical desktop notification to every logged-in user.
+set -euo pipefail
+
+warn=${WARN:-85}
+
+lvs --noheadings -o lv_full_name,data_percent,metadata_percent \
+    -S 'segtype=thin-pool' 2>/dev/null |
+while read -r pool data meta; do
+    (( ${data%.*} >= warn || ${meta%.*} >= warn )) || continue
+
+    msg="${pool} data ${data}%, metadata ${meta}%. Free space and run: sudo fstrim -av"
+    logger -p warning -t thinpool-check "$msg"
+
+    for bus in /run/user/*/bus; do
+        [[ -S $bus ]] || continue
+        user=$(stat -c %U "$bus")
+        runuser -u "$user" -- env DBUS_SESSION_BUS_ADDRESS="unix:path=$bus" \
+            notify-send -u critical -i drive-harddisk "Thin pool almost full" "$msg" || true
+    done
+done

@@ -1,0 +1,9 @@
+[Unit]
+Description=Check LVM thin pool usage hourly
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=1h
+
+[Install]
+WantedBy=timers.target

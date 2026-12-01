@@ -25,6 +25,10 @@ modules:
         - gtk-murrine-engine
         - gnome-boxes
         - fedora-chromium-config-gnome
+  - type: systemd
+    system:
+      enabled:
+        - thinpool-check.timer
   - type: gnome-extensions
     install:
       - 6 # Applications Menu

@@ -1,0 +1,2 @@
+# Pass TRIM through LUKS so the SSD learns about freed blocks.
+kargs = ["rd.luks.options=discard"]
