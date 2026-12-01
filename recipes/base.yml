@@ -58,6 +58,5 @@ modules:
         - usbguard.service
         - usbguard-generate-policy.service
         - sshd.service
-        - firstboot-sshd.service
         - signed-autorebase.service
   - type: signing
