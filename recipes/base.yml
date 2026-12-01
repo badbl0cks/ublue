@@ -47,6 +47,9 @@ modules:
         - mono-core
         - mono-devel
         - golang
+  - type: script
+    scripts:
+      - firewalld-strict-forward-ports.sh
   - type: systemd
     system:
       enabled:

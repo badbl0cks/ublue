@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ipset type="hash:net">
+  <short>LAN and VPN (IPv6)</short>
+  <description>Unique local and link-local ranges, used by lan-only-remote-access.</description>
+  <option name="family" value="inet6"/>
+  <entry>fc00::/7</entry>
+  <entry>fe80::/10</entry>
+</ipset>

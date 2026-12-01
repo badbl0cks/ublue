@@ -14,9 +14,8 @@ if [[ ! -f "${WD}/.firstboot" ]]; then
     firewall-cmd --permanent --direct --add-rule ipv6 filter INPUT 0 -p tcp --dport 24 -m state --state NEW -m recent --set > /dev/null
     firewall-cmd --permanent --direct --add-rule ipv6 filter INPUT 1 -p tcp --dport 24 -m state --state NEW -m recent --update --seconds 10 --hitcount 10 -j DROP > /dev/null
 
-    # make sure the ssh service is allowed through the firewall and reload it to apply the new rules
-    firewall-cmd --permanent --add-port 24/tcp --service=ssh > /dev/null
-    firewall-cmd --permanent --add-service=ssh > /dev/null
+    # Port 24 and LAN-only access come from /etc/firewalld/services/ssh.xml and
+    # /etc/firewalld/policies/lan-only-remote-access.xml; reload to apply the direct rules.
     firewall-cmd --reload > /dev/null
 
     # Update the SELinux policy to allow SSH to listen on the new port

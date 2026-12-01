@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<service>
+  <short>SSH</short>
+  <description>Secure Shell on port 24 (see /etc/ssh/sshd_config.d/10-badblocks.conf). Reachable only from LAN/VPN ranges; see the lan-only-remote-access policy.</description>
+  <port protocol="tcp" port="24"/>
+</service>

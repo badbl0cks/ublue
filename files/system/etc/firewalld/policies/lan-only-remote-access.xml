@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Negative priority: evaluated before any zone, so remote access is refused
+  from outside the LAN/VPN ranges even in zones that would otherwise allow it
+  (e.g. FedoraWorkstation opens TCP 1025-65535). Zones still decide whether
+  LAN/VPN sources are allowed in.
+-->
+<policy target="CONTINUE" priority="-100">
+  <short>LAN-only remote access</short>
+  <description>Reject SSH (24/tcp) and RDP (3389) from sources outside the lan-v4/lan-v6 ipsets.</description>
+  <ingress-zone name="ANY"/>
+  <egress-zone name="HOST"/>
+  <rule family="ipv4">
+    <source ipset="lan-v4" invert="True"/>
+    <port port="24" protocol="tcp"/>
+    <reject/>
+  </rule>
+  <rule family="ipv6">
+    <source ipset="lan-v6" invert="True"/>
+    <port port="24" protocol="tcp"/>
+    <reject/>
+  </rule>
+  <rule family="ipv4">
+    <source ipset="lan-v4" invert="True"/>
+    <port port="3389" protocol="tcp"/>
+    <reject/>
+  </rule>
+  <rule family="ipv6">
+    <source ipset="lan-v6" invert="True"/>
+    <port port="3389" protocol="tcp"/>
+    <reject/>
+  </rule>
+  <rule family="ipv4">
+    <source ipset="lan-v4" invert="True"/>
+    <port port="3389" protocol="udp"/>
+    <reject/>
+  </rule>
+  <rule family="ipv6">
+    <source ipset="lan-v6" invert="True"/>
+    <port port="3389" protocol="udp"/>
+    <reject/>
+  </rule>
+</policy>
