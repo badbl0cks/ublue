@@ -34,6 +34,9 @@ jobs:
           cosign_private_key: ${{ secrets.SIGNING_SECRET }}
           registry_token: ${{ github.token }}
           pr_event_number: ${{ github.event.number }}
+          # PRs (incl. Dependabot, which has no SIGNING_SECRET) only test the build;
+          # BlueBuild signs only when pushing, so nothing PR-built gets your signature.
+          push: ${{ github.event_name != 'pull_request' }}
           maximize_build_space: true
           verify_install: true
 
