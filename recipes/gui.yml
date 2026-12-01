@@ -25,7 +25,7 @@ modules:
         - https://packages.microsoft.com/keys/microsoft.asc
         - https://download.copr.fedorainfracloud.org/results/lizardbyte/stable/pubkey.gpg
     group-install:
-      with-optional: true
+      with-optional: false
       packages:
         - development-tools
         - c-development
@@ -48,9 +48,20 @@ modules:
         - gstreamer1-plugins-base-tools
         - baobab
         - tilda
-        - zed
         - libgda
         - libgda-sqlite
+  # bazzite ships terra disabled; enable only for zed
+  - type: dnf
+    repos:
+      enable:
+        - terra
+    install:
+      packages:
+        - zed
+  - type: dnf
+    repos:
+      disable:
+        - terra
   - type: default-flatpaks@v1 # only v1 allows removals
     notify: true
     system:
