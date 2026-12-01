@@ -15,6 +15,8 @@ if [[ ! -f "${FIRSTBOOT_FILE}" ]]; then
     keys=("ADDRESS" "PRIVATE_KEY" "PUBLIC_KEY" "ALLOWED_IPS" "ENDPOINT" "PRESHARED_KEY")
     config_wg="${WD}/${INTERFACE}.conf"
     cp -a "${config_wg}.template" "${config_wg}"
+    # Holds PrivateKey/PresharedKey: restrict before any secret is written.
+    chmod 600 "${config_wg}"
 
     set -a
     source "${WD}/config.env" || { echo "No config.env found, aborting..."; exit 1; }
