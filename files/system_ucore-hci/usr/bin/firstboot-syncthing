@@ -11,7 +11,10 @@ if [[ ! -f "${WD}/.firstboot" ]]; then
     firewall-cmd --reload > /dev/null
 
     getent passwd syncthing >/dev/null || useradd --home-dir /etc/syncthing --no-create-home --system --user-group --shell /sbin/nologin syncthing
-    chown -R syncthing:syncthing /var/srv /etc/syncthing
+    # Only hand Syncthing its own data dir; the rest of /var/srv (e.g. compose
+    # files read by other services) must not be writable by a network service.
+    mkdir -p /var/srv/sync
+    chown -R syncthing:syncthing /var/srv/sync /etc/syncthing
 
     keys=("DEVICE_ID" "DEVICE_NAME" "INTRODUCER_ID" "DEVICE_IP" "DEVICE_NETWORK_CIDR" "APIKEY_32CHAR_BASE58")
     config_xml="${WD}/config.xml"
