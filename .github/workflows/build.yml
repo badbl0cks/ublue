@@ -2,7 +2,7 @@ name: bluebuild
 on:
   schedule:
     - cron:
-        "00 10 * * SUN" # build at 10:00 UTC every Sunday (2:00 PST/3:00 PDT)
+        "00 10 * * *" # build at 10:00 UTC every day (2:00 PST/3:00 PDT)
         # (ublue images start building daily @ 06:00 UTC [22:00 PST/23:00 PDT])
   push:
     paths-ignore:
@@ -20,7 +20,6 @@ jobs:
     permissions:
       contents: read
       packages: write
-      id-token: write
     strategy:
       fail-fast: false
       matrix:
@@ -29,10 +28,38 @@ jobs:
           - ucore-hci.yml
     steps:
       - name: Build Custom Image
-        uses: blue-build/github-action@v1.11
+        uses: blue-build/github-action@fb86c457fd3d0e13d5e9c1875c6305cf28b09234 # v1.14.0
         with:
           recipe: ${{ matrix.recipe }}
           cosign_private_key: ${{ secrets.SIGNING_SECRET }}
           registry_token: ${{ github.token }}
           pr_event_number: ${{ github.event.number }}
+          # PRs (incl. Dependabot, which has no SIGNING_SECRET) only test the build;
+          # BlueBuild signs only when pushing, so nothing PR-built gets your signature.
+          push: ${{ github.event_name != 'pull_request' }}
           maximize_build_space: true
+          verify_install: true
+
+  # Open (or comment on) an issue when a main-branch build fails, so a broken
+  # build can't silently leave installed systems on a stale image.
+  notify-failure:
+    name: Report Build Failure
+    needs: bluebuild
+    if: failure() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update failure issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Image build failing on main"
+          number=$(gh issue list --state open --search "in:title \"${title}\"" --json number --jq '.[0].number // empty')
+          if [[ -n "${number}" ]]; then
+            gh issue comment "${number}" --body "Failed again (${{ github.event_name }}): ${RUN_URL}"
+          else
+            gh issue create --title "${title}" --body "Build failed (${{ github.event_name }}): ${RUN_URL}"
+          fi

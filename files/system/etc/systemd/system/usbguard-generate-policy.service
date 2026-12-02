@@ -1,0 +1,13 @@
+[Unit]
+Description=Generate initial USBGuard policy from connected devices
+ConditionFileNotEmpty=!/etc/usbguard/rules.conf
+After=systemd-udev-trigger.service
+Before=usbguard.service
+
+[Service]
+Type=oneshot
+StandardOutput=journal+console
+ExecStart=/usr/libexec/usbguard-generate-policy
+
+[Install]
+WantedBy=usbguard.service

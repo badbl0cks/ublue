@@ -15,15 +15,14 @@ SuccessExitStatus=3 4
 RestartForceExitStatus=3 4
 
 # Hardening
+# full = /usr, /boot and /etc read-only. Syncthing keeps its config and keys
+# in /etc/syncthing, so re-open just that path.
 ProtectSystem=full
+ReadWritePaths=/etc/syncthing
 PrivateTmp=true
 SystemCallArchitectures=native
 MemoryDenyWriteExecute=true
 NoNewPrivileges=true
-
-# Elevated permissions to sync ownership (disabled by default),
-# see https://docs.syncthing.net/advanced/folder-sync-ownership
-AmbientCapabilities=CAP_CHOWN CAP_FOWNER
 
 [Install]
 WantedBy=multi-user.target

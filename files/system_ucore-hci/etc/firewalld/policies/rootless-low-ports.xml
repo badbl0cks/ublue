@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Lets rootless pods serve DNS/HTTP(S) without lowering
+  net.ipv4.ip_unprivileged_port_start (which would let any local user bind
+  every port down to the new threshold). Pods publish the high ports below;
+  firewalld redirects inbound traffic from the standard ports to them.
+  Local clients on this host must use the high ports directly.
+-->
+<policy target="CONTINUE" priority="-90">
+  <short>Rootless low ports</short>
+  <description>Redirect 53, 80 and 443 to 1053, 8080 and 8443 for rootless pods.</description>
+  <ingress-zone name="ANY"/>
+  <egress-zone name="HOST"/>
+  <forward-port port="53" protocol="tcp" to-port="1053"/>
+  <forward-port port="53" protocol="udp" to-port="1053"/>
+  <forward-port port="80" protocol="tcp" to-port="8080"/>
+  <forward-port port="443" protocol="tcp" to-port="8443"/>
+  <forward-port port="443" protocol="udp" to-port="8443"/>
+  <!-- forward-port above is IPv4-only; mirror it for IPv6 -->
+  <rule family="ipv6">
+    <forward-port port="53" protocol="tcp" to-port="1053"/>
+  </rule>
+  <rule family="ipv6">
+    <forward-port port="53" protocol="udp" to-port="1053"/>
+  </rule>
+  <rule family="ipv6">
+    <forward-port port="80" protocol="tcp" to-port="8080"/>
+  </rule>
+  <rule family="ipv6">
+    <forward-port port="443" protocol="tcp" to-port="8443"/>
+  </rule>
+  <rule family="ipv6">
+    <forward-port port="443" protocol="udp" to-port="8443"/>
+  </rule>
+</policy>

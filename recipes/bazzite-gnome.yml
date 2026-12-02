@@ -24,7 +24,7 @@ modules:
         - git-credential-libsecret
         - gtk-murrine-engine
         - gnome-boxes
-        - fedora-chromium-config-gnome
+        - usbguard-notifier
   - type: systemd
     system:
       enabled:
@@ -33,6 +33,11 @@ modules:
       enabled:
         # Must already be running when the screen locks to stream the lock screen.
         - app-dev.lizardbyte.app.Sunshine.service
+        - usbguard-notifier.service
+      # GNOME's USB protection replaces USBGuard's rules with "allow all" while
+      # unlocked and never restores them on logout; USBGuard enforces on its own.
+      masked:
+        - org.gnome.SettingsDaemon.UsbProtection.service
   - type: gnome-extensions
     install:
       - 6 # Applications Menu

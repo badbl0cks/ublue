@@ -114,7 +114,7 @@
         <folder
             id=""
             label=""
-            path=""
+            path="/var/srv/sync"
             type="sendreceive"
             rescanIntervalS="3600"
             fsWatcherEnabled="true"
@@ -154,7 +154,7 @@
             <copyRangeMethod>standard</copyRangeMethod>
             <caseSensitiveFS>true</caseSensitiveFS>
             <junctionsAsDirs>false</junctionsAsDirs>
-            <syncOwnership>true</syncOwnership>
+            <syncOwnership>false</syncOwnership>
             <sendOwnership>false</sendOwnership>
             <syncXattrs>true</syncXattrs>
             <sendXattrs>false</sendXattrs>
