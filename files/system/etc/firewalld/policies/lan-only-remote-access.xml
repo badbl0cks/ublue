@@ -7,7 +7,7 @@
 -->
 <policy target="CONTINUE" priority="-100">
   <short>LAN-only remote access</short>
-  <description>Reject SSH (22/tcp) and RDP (3389) from sources outside the lan-v4/lan-v6 ipsets.</description>
+  <description>Reject SSH (22/tcp), RDP (3389) and Sunshine (47984-48010) from sources outside the lan-v4/lan-v6 ipsets.</description>
   <ingress-zone name="ANY"/>
   <egress-zone name="HOST"/>
   <rule family="ipv4">
@@ -38,6 +38,26 @@
   <rule family="ipv6">
     <source ipset="lan-v6" invert="True"/>
     <port port="3389" protocol="udp"/>
+    <reject/>
+  </rule>
+  <rule family="ipv4">
+    <source ipset="lan-v4" invert="True"/>
+    <port port="47984-48010" protocol="tcp"/>
+    <reject/>
+  </rule>
+  <rule family="ipv6">
+    <source ipset="lan-v6" invert="True"/>
+    <port port="47984-48010" protocol="tcp"/>
+    <reject/>
+  </rule>
+  <rule family="ipv4">
+    <source ipset="lan-v4" invert="True"/>
+    <port port="47998-48010" protocol="udp"/>
+    <reject/>
+  </rule>
+  <rule family="ipv6">
+    <source ipset="lan-v6" invert="True"/>
+    <port port="47998-48010" protocol="udp"/>
     <reject/>
   </rule>
 </policy>
