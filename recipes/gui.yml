@@ -34,7 +34,6 @@ modules:
         - libvirt
         - virt-manager
         - code
-        - chromedriver
         - gstreamer1-plugins-ugly-free
         - gstreamer1-plugins-bad-free
         - gstreamer1-plugins-bad-free-extras
