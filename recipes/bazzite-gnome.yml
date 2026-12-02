@@ -29,6 +29,10 @@ modules:
     system:
       enabled:
         - thinpool-check.timer
+    user:
+      enabled:
+        # Must already be running when the screen locks to stream the lock screen.
+        - app-dev.lizardbyte.app.Sunshine.service
   - type: gnome-extensions
     install:
       - 6 # Applications Menu

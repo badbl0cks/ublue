@@ -36,7 +36,7 @@ modules:
         - libvirt
         - virt-manager
         - code
-        #- sunshine temp disabled
+        - Sunshine
         - chromium
         - chromedriver
         - gstreamer1-plugins-ugly-free
@@ -50,6 +50,9 @@ modules:
         - tilda
         - libgda
         - libgda-sqlite
+  - type: script
+    scripts:
+      - sunshine-kms-caps.sh
   # bazzite ships terra disabled; enable only for zed
   - type: dnf
     repos:
