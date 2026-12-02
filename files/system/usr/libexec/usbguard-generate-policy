@@ -8,4 +8,7 @@ umask 077
 usbguard generate-policy > "${rules}.new"
 chmod 600 "${rules}.new"
 mv -f "${rules}.new" "${rules}"
+# mv keeps the usbguard_conf_t label of the new file; the daemon can only
+# write (allow-device -p) to usbguard_rules_t.
+restorecon "${rules}"
 echo "Generated $(grep -c '^allow' "${rules}") USBGuard rules."
